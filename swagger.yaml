@@ -1,0 +1,270 @@
+openapi: 3.0.0
+info:
+  title: Product & Supplier API
+  version: 1.0.0
+  description: API quản lý Products và Suppliers
+servers:
+  - url: http://localhost:3000/api
+
+paths:
+  /products:
+    get:
+      summary: Lấy danh sách sản phẩm
+      tags:
+        - Products
+      responses:
+        '200':
+          description: Danh sách sản phẩm
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+    post:
+      summary: Thêm sản phẩm mới
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '201':
+          description: Tạo sản phẩm thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+  /products/{id}:
+    get:
+      summary: Lấy chi tiết sản phẩm
+      tags:
+        - Products
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID sản phẩm
+      responses:
+        '200':
+          description: Chi tiết sản phẩm
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+    put:
+      summary: Cập nhật sản phẩm
+      tags:
+        - Products
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID sản phẩm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '200':
+          description: Cập nhật thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+    delete:
+      summary: Xóa sản phẩm
+      tags:
+        - Products
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID sản phẩm
+      responses:
+        '200':
+          description: Xóa thành công
+
+  /suppliers:
+    get:
+      summary: Lấy danh sách nhà cung cấp
+      tags:
+        - Suppliers
+      responses:
+        '200':
+          description: Danh sách nhà cung cấp
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Supplier'
+    post:
+      summary: Thêm nhà cung cấp mới
+      tags:
+        - Suppliers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierInput'
+      responses:
+        '201':
+          description: Tạo nhà cung cấp thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+
+  /suppliers/{id}:
+    get:
+      summary: Lấy chi tiết nhà cung cấp
+      tags:
+        - Suppliers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID nhà cung cấp
+      responses:
+        '200':
+          description: Chi tiết nhà cung cấp
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+    put:
+      summary: Cập nhật nhà cung cấp
+      tags:
+        - Suppliers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID nhà cung cấp
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierInput'
+      responses:
+        '200':
+          description: Cập nhật thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+    delete:
+      summary: Xóa nhà cung cấp
+      tags:
+        - Suppliers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID nhà cung cấp
+      responses:
+        '200':
+          description: Xóa thành công
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID sản phẩm
+        name:
+          type: string
+        price:
+          type: number
+        quantity:
+          type: number
+        supplierId:
+          type: string
+          description: ID nhà cung cấp
+      example:
+        id: "64f4b3d5f1a2c1234567890a"
+        name: "Sản phẩm A"
+        price: 100000
+        quantity: 50
+        supplierId: "64f4b3d5f1a2c1234567890b"
+
+    ProductInput:
+      type: object
+      required:
+        - name
+        - price
+        - quantity
+        - supplierId
+      properties:
+        name:
+          type: string
+        price:
+          type: number
+        quantity:
+          type: number
+        supplierId:
+          type: string
+      example:
+        name: "Sản phẩm A"
+        price: 100000
+        quantity: 50
+        supplierId: "64f4b3d5f1a2c1234567890b"
+
+    Supplier:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID nhà cung cấp
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+      example:
+        id: "64f4b3d5f1a2c1234567890b"
+        name: "Nhà cung cấp A"
+        address: "123 Đường ABC, TP.HCM"
+        phone: "0909123456"
+
+    SupplierInput:
+      type: object
+      required:
+        - name
+        - address
+        - phone
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+      example:
+        name: "Nhà cung cấp A"
+        address: "123 Đường ABC, TP.HCM"
+        phone: "0909123456"
